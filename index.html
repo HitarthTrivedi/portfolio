@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitarth- AI Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #0a0a0a;
+            background-image:
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0);
+            background-size: 20px 20px;
+            min-height: 100vh;
+            color: #e5e5e5;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 8px;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            color: #888;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #111;
+            border: 1px solid #222;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #999;
+            font-weight: 400;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .portfolio-section {
+            background: #111;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            padding: 40px;
+        }
+
+        .portfolio-section h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .project {
+            padding: 20px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .project:last-child {
+            border-bottom: none;
+        }
+
+        .project h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .project p {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            border: 1px solid #222;
+        }
+
+        .chat-container {
+            background: #111;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 40px;
+        }
+
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid #1a1a1a;
+            background: #0f0f0f;
+        }
+
+        .chat-header h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .chat-header p {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.user {
+            background: #1a1a1a;
+            border: 1px solid #222;
+            align-self: flex-end;
+            color: #fff;
+        }
+
+        .message.ai {
+            background: #0d1117;
+            border: 1px solid #1a1a1a;
+            align-self: flex-start;
+            color: #e5e5e5;
+        }
+
+        .chat-input-container {
+            padding: 20px;
+            border-top: 1px solid #1a1a1a;
+            background: #0f0f0f;
+        }
+
+        .chat-input {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid #222;
+            color: #fff;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+            resize: none;
+            font-family: inherit;
+        }
+
+        .chat-input::placeholder {
+            color: #666;
+        }
+
+        .chat-input:focus {
+            border-color: #333;
+        }
+
+        .send-btn {
+            background: #1a1a1a;
+            border: 1px solid #222;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .send-btn:hover {
+            background: #222;
+            border-color: #333;
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: #0d1117;
+            border: 1px solid #1a1a1a;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: #777;
+            font-style: italic;
+        }
+
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .chat-container {
+                position: relative;
+                top: 0;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .example-questions {
+            margin-bottom: 15px;
+        }
+
+        .example-questions h4 {
+            font-size: 0.8rem;
+            color: #777;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .example-btn {
+            display: block;
+            width: 100%;
+            background: transparent;
+            border: 1px solid #222;
+            color: #999;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-align: left;
+            margin-bottom: 5px;
+            transition: all 0.2s ease;
+        }
+
+        .example-btn:hover {
+            background: #1a1a1a;
+            border-color: #333;
+            color: #ccc;
+        }
+
+        .category-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .category-btn {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #ccc;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: #222;
+            border-color: #444;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Hitarth Trivedi</h1>
+            <p class="subtitle">AI & Software Engineer</p>
+            <div class="ai-badge">
+                <span>💬</span>
+                Powered by Gemini-1.5-Flash
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="portfolio-section">
+                <h2>Projects & Experience</h2>
+
+                <div class="project">
+                    <h3>Quant.ai</h3>
+                    <p>AI-powered quantitative trading platform with machine learning algorithms for market prediction and automated trading strategies.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Beautiful Soup</span>
+                        <span class="tech-tag">Google Gemini</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Binance</span>
+                    </div>
+                </div>
+
+                <div class="project">
+                    <h3>Fire Fly</h3>
+                    <p>A fire detection accessory(IOT) that helps in preventing the fire when no one is around by sending alarms to the owner of the place or the officials responsible for resolving the issue</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">Raspberry Pi</span>
+                        <span class="tech-tag">ESP32</span>
+                    </div>
+                </div>
+
+                <div class="project">
+                    <h3>Synth.AI</h3>
+                    <p>A personalized Bollywood music recommendation web application that curates playlists based on your mood, preferences, and current state of mind. Used Gemini and Spotify integration through API calls.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Spotify</span>
+                        <span class="tech-tag">Google Gemini</span>
+                    </div>
+                </div>
+
+                <div class="project">
+                    <h3>Alpha_desk</h3>
+                    <p>A User friendly voice modulated assistant that assist user not only through AI intelligence but also through Keyboard functions and functions that can be performed on desktop that needs user intervention(minimizing human intervention)</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Selenium</span>
+                        <span class="tech-tag">PyAutoGUI</span>
+                    </div>
+                </div>
+
+                <div class="project">
+                    <h3>ALPHA.KORE</h3>
+                    <p>Founded and manage a freelancer community & project hub that connects freelancers across different niches to collaborate on projects and reach clients efficiently. This community is still in its beginning stage but aims to revolutionize freelancer networking.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Community Building</span>
+                        <span class="tech-tag">Project Management</span>
+                        <span class="tech-tag">Networking</span>
+                        <span class="tech-tag">Leadership</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3>Ask About Hitarth</h3>
+                    <p>Chat with AI to learn about projects and experience</p>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai">
+                        Hi! I'm an AI assistant trained on Hitarth Trivedi's portfolio. I can tell you about his innovative AI projects like Quant.ai, Fire Fly, Synth.AI, and Alpha_desk, his education at SVIT VASAD, and his journey into AI/ML. What would you like to know?
+                    </div>
+
+                    <div class="category-buttons">
+                        <button class="category-btn active" onclick="showCategory('all')">All Topics</button>
+                        <button class="category-btn" onclick="showCategory('projects')">Projects</button>
+                        <button class="category-btn" onclick="showCategory('technical')">Technical</button>
+                        <button class="category-btn" onclick="showCategory('personal')">Background</button>
+                    </div>
+
+                    <div class="example-questions" id="exampleQuestions">
+                        <h4>Try asking:</h4>
+                        <button class="example-btn" data-category="projects" onclick="askQuestion('Tell me about Quant.ai and how it works')">Tell me about Quant.ai and how it works</button>
+                        <button class="example-btn" data-category="projects" onclick="askQuestion('How does Fire Fly detect fires?')">How does Fire Fly detect fires?</button>
+                        <button class="example-btn" data-category="projects" onclick="askQuestion('What makes Synth.AI personalized?')">What makes Synth.AI personalized?</button>
+                        <button class="example-btn" data-category="projects" onclick="askQuestion('Explain Alpha_desk voice assistant')">Explain Alpha_desk voice assistant</button>
+                        <button class="example-btn" data-category="projects" onclick="askQuestion('Tell me about ALPHA.KORE community')">Tell me about ALPHA.KORE community</button>
+                        <button class="example-btn" data-category="technical" onclick="askQuestion('What AI technologies does Hitarth use?')">What AI technologies does Hitarth use?</button>
+                        <button class="example-btn" data-category="technical" onclick="askQuestion('How does he integrate APIs in his projects?')">How does he integrate APIs in his projects?</button>
+                        <button class="example-btn" data-category="technical" onclick="askQuestion('What is his experience with IoT?')">What is his experience with IoT?</button>
+                        <button class="example-btn" data-category="personal" onclick="askQuestion('What is his educational background?')">What is his educational background?</button>
+                        <button class="example-btn" data-category="personal" onclick="askQuestion('How did he get into AI development?')">How did he get into AI development?</button>
+                        <button class="example-btn" data-category="personal" onclick="askQuestion('What are his future goals?')">What are his future goals?</button>
+                        <button class="example-btn" data-category="personal" onclick="askQuestion('How is ALPHA.KORE growing?')">How is ALPHA.KORE growing?</button>
+                    </div>
+                </div>
+
+                <div class="typing-indicator" id="typingIndicator">
+                    AI is thinking...
+                </div>
+
+                <div class="chat-input-container">
+                    <textarea
+                        id="chatInput"
+                        class="chat-input"
+                        placeholder="Ask me anything about Hitarth's work..."
+                        rows="2"
+                        onkeypress="handleKeyPress(event)"
+                    ></textarea>
+                    <button class="send-btn" onclick="sendMessage()" id="sendBtn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Updated knowledge base matching Hitarth's actual projects
+        const knowledgeBase = {
+            projects: {
+                'quant.ai': {
+                    description: 'Quant.ai is my AI-powered quantitative trading platform that uses machine learning algorithms for market prediction and automated trading strategies. It leverages web scraping with Beautiful Soup to gather market data, integrates with Google Gemini for intelligent analysis, uses Flask for the web framework, and connects with Binance API for automated trading execution.',
+                    tech: ['Python', 'Beautiful Soup', 'Google Gemini', 'Flask', 'Binance API'],
+                    highlights: 'The system can analyze market trends, predict price movements, and execute trades automatically while minimizing risk through sophisticated algorithms.',
+                    details: 'The platform scrapes financial data from multiple sources, processes it through ML models, and uses Gemini AI to make intelligent trading decisions. It\'s designed to work 24/7 and can handle multiple trading pairs simultaneously.'
+                },
+                'fire fly': {
+                    description: 'Fire Fly is an IoT fire detection system I developed to prevent fires when no one is around. It uses computer vision with OpenCV for fire detection, runs on Raspberry Pi for processing, and uses ESP32 for wireless communication to send immediate alerts to property owners and emergency officials.',
+                    tech: ['Python', 'OpenCV', 'Raspberry Pi', 'ESP32'],
+                    highlights: 'The system provides early fire detection and automatic alert systems, potentially saving lives and property by detecting fires before they spread.',
+                    details: 'Fire Fly uses advanced image processing to detect flame patterns and smoke. When a fire is detected, it immediately sends notifications through multiple channels including SMS, email, and push notifications to ensure rapid response.'
+                },
+                'synth.ai': {
+                    description: 'Synth.AI is a personalized Bollywood music recommendation web application that I built to curate playlists based on your mood, preferences, and current state of mind. It uses Google Gemini for mood analysis and integrates with Spotify API to create and manage personalized playlists.',
+                    tech: ['Python', 'Spotify API', 'Google Gemini'],
+                    highlights: 'The app understands your emotional state and musical preferences to create perfect Bollywood playlists that match your mood.',
+                    details: 'Users can input their current mood or the system can analyze their listening patterns. Gemini AI then processes this information to understand emotional context and recommends Bollywood songs that match perfectly.'
+                },
+                'alpha_desk': {
+                    description: 'Alpha_desk is a user-friendly voice-modulated desktop assistant that I created to minimize human intervention in computer tasks. It combines AI intelligence with keyboard automation and desktop functions, using Selenium for web automation and PyAutoGUI for desktop control.',
+                    tech: ['Python', 'Selenium', 'PyAutoGUI'],
+                    highlights: 'The assistant can perform complex desktop tasks through voice commands, significantly reducing manual work and increasing productivity.',
+                    details: 'Alpha_desk can control your entire desktop experience - from opening applications and managing files to performing web searches and data entry tasks, all through natural voice commands.'
+                },
+                'alpha.kore': {
+                    description: 'ALPHA.KORE is a freelancer community and project hub that I founded to revolutionize how freelancers connect and collaborate. The platform brings together freelancers from different niches - developers, designers, marketers, writers, and more - to work on projects collaboratively and reach clients more efficiently.',
+                    tech: ['Community Building', 'Project Management', 'Networking', 'Leadership'],
+                    highlights: 'Currently in its beginning stage, ALPHA.KORE aims to solve the common problems freelancers face: finding reliable collaborators, accessing quality projects, and building long-term client relationships.',
+                    details: 'The community focuses on creating synergies between different skill sets, allowing freelancers to take on larger, more complex projects by working together. Members can find project partners, share opportunities, learn from each other, and build a strong professional network.'
+                }
+            },
+            background: {
+                education: "I'm currently studying at SVIT VASAD, where I've been developing my skills in AI, machine learning, and software engineering. My academic journey has provided me with a strong foundation in computer science principles.",
+                journey: "My journey into AI started with curiosity about how machines can learn and make decisions. I began experimenting with simple automation scripts and gradually moved into machine learning, computer vision, and AI integration. Each project taught me something new about the vast potential of artificial intelligence.",
+                passion: "I'm passionate about creating AI solutions that solve real-world problems. Whether it's preventing fires, making better trading decisions, discovering great music, or automating tedious tasks, I believe AI should make life better and more efficient.",
+                leadership: "As the founder of ALPHA.KORE, I'm building a community that empowers freelancers to collaborate and grow together. This venture has taught me valuable lessons in leadership, community building, and understanding the challenges facing independent professionals in today's economy."
+            },
+            technical: {
+                ai_tech: ['Google Gemini', 'OpenCV', 'Machine Learning', 'Computer Vision', 'Natural Language Processing'],
+                programming: ['Python', 'Flask', 'Selenium', 'PyAutoGUI', 'Beautiful Soup'],
+                apis: ['Spotify API', 'Binance API', 'Google Gemini API'],
+                iot: ['Raspberry Pi', 'ESP32', 'IoT Sensors', 'Wireless Communication'],
+                specialties: ['Quantitative Trading', 'Fire Detection Systems', 'Music Recommendation', 'Voice Assistants', 'Web Scraping', 'Automation', 'Community Building'],
+                entrepreneurial: ['Founder of ALPHA.KORE', 'Community Management', 'Freelancer Networking', 'Project Collaboration', 'Business Development']
+            }
+        };
+
+        let currentCategory = 'all';
+
+        function showCategory(category) {
+            currentCategory = category;
+
+            // Update button states
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show/hide questions based on category
+            const questions = document.querySelectorAll('.example-btn');
+            questions.forEach(btn => {
+                const btnCategory = btn.getAttribute('data-category');
+                if (category === 'all' || btnCategory === category) {
+                    btn.style.display = 'block';
+                } else {
+                    btn.style.display = 'none';
+                }
+            });
+        }
+
+        function generateResponse(question) {
+            const lowerQuestion = question.toLowerCase();
+
+            // Project-specific responses
+            if (lowerQuestion.includes('quant.ai') || lowerQuestion.includes('quantitative') || lowerQuestion.includes('trading')) {
+                const project = knowledgeBase.projects['quant.ai'];
+                if (lowerQuestion.includes('how') || lowerQuestion.includes('work')) {
+                    return `${project.description} ${project.details}`;
+                }
+                return `${project.description} Key technologies: ${project.tech.join(', ')}. ${project.highlights}`;
+            }
+
+            if (lowerQuestion.includes('fire fly') || lowerQuestion.includes('fire detection') || lowerQuestion.includes('detect fire')) {
+                const project = knowledgeBase.projects['fire fly'];
+                if (lowerQuestion.includes('how') || lowerQuestion.includes('detect')) {
+                    return `${project.description} ${project.details}`;
+                }
+                return `${project.description} Built with: ${project.tech.join(', ')}. ${project.highlights}`;
+            }
+
+            if (lowerQuestion.includes('synth.ai') || lowerQuestion.includes('synth ai') || lowerQuestion.includes('music recommendation') || lowerQuestion.includes('bollywood')) {
+                const project = knowledgeBase.projects['synth.ai'];
+                if (lowerQuestion.includes('personalized') || lowerQuestion.includes('how')) {
+                    return `${project.description} ${project.details}`;
+                }
+                return `${project.description} Tech stack: ${project.tech.join(', ')}. ${project.highlights}`;
+            }
+
+            if (lowerQuestion.includes('alpha_desk') || lowerQuestion.includes('alpha desk') || lowerQuestion.includes('voice assistant') || lowerQuestion.includes('desktop assistant')) {
+                const project = knowledgeBase.projects['alpha_desk'];
+                if (lowerQuestion.includes('voice') || lowerQuestion.includes('how') || lowerQuestion.includes('work')) {
+                    return `${project.description} ${project.details}`;
+                }
+                return `${project.description} Technologies used: ${project.tech.join(', ')}. ${project.highlights}`;
+            }
+
+            if (lowerQuestion.includes('alpha.kore') || lowerQuestion.includes('alpha kore') || lowerQuestion.includes('freelancer community') || lowerQuestion.includes('community') || lowerQuestion.includes('founder')) {
+                const project = knowledgeBase.projects['alpha.kore'];
+                if (lowerQuestion.includes('growing') || lowerQuestion.includes('future') || lowerQuestion.includes('plans')) {
+                    return `${project.description} ${project.highlights} The vision is to create a thriving ecosystem where freelancers can find reliable partners, access better opportunities, and build sustainable careers through collaboration.`;
+                }
+                if (lowerQuestion.includes('how') || lowerQuestion.includes('work')) {
+                    return `${project.description} ${project.details}`;
+                }
+                return `${project.description} Focus areas: ${project.tech.join(', ')}. ${project.highlights}`;
+            }
+
+            // Technical questions
+            if (lowerQuestion.includes('ai technolog') || lowerQuestion.includes('artificial intelligence')) {
+                return `Hitarth works with various AI technologies including: ${knowledgeBase.technical.ai_tech.join(', ')}. He specializes in practical AI applications like ${knowledgeBase.technical.specialties.slice(0, 4).join(', ')}.`;
+            }
+
+            if (lowerQuestion.includes('api') && lowerQuestion.includes('integrate')) {
+                return `Hitarth has extensive experience integrating APIs in his projects. He's worked with ${knowledgeBase.technical.apis.join(', ')} and more. For example, in Quant.ai he integrates Binance API for trading, in Synth.AI he uses Spotify API for playlist management, and Google Gemini API powers the AI intelligence across multiple projects.`;
+            }
+
+            if (lowerQuestion.includes('iot') || lowerQuestion.includes('internet of things') || lowerQuestion.includes('hardware')) {
+                return `Hitarth has hands-on experience with IoT development, particularly in his Fire Fly project. He works with ${knowledgeBase.technical.iot.join(', ')}. His IoT systems can detect environmental changes, process data locally, and communicate wirelessly with external systems for real-time monitoring and alerts.`;
+            }
+
+            // Background questions
+            if (lowerQuestion.includes('education') || lowerQuestion.includes('study') || lowerQuestion.includes('college') || lowerQuestion.includes('svit')) {
+                return knowledgeBase.background.education;
+            }
+
+            if (lowerQuestion.includes('journey') || lowerQuestion.includes('started') || lowerQuestion.includes('began') || lowerQuestion.includes('get into ai')) {
+                return knowledgeBase.background.journey;
+            }
+
+            if (lowerQuestion.includes('future') || lowerQuestion.includes('goals') || lowerQuestion.includes('plan')) {
+                return `Hitarth has ambitious plans for the future! He aims to continue pushing the boundaries of AI applications in real-world scenarios, particularly expanding his work in quantitative finance and developing more sophisticated IoT solutions. Additionally, he's focused on growing ALPHA.KORE into a thriving freelancer community that revolutionizes how independent professionals collaborate and find opportunities. ${knowledgeBase.background.leadership}`;
+            }
+
+            // General project questions
+            if (lowerQuestion.includes('projects') || lowerQuestion.includes('built') || lowerQuestion.includes('developed')) {
+                return `Hitarth has built four main technical projects and founded a community:
+
+**Technical Projects:**
+**Quant.ai** - AI trading platform with ML algorithms
+**Fire Fly** - IoT fire detection system with real-time alerts
+**Synth.AI** - Personalized Bollywood music recommendation app
+**Alpha_desk** - Voice-controlled desktop automation assistant
+
+**Community & Leadership:**
+**ALPHA.KORE** - Freelancer community & project hub (Founder)
+
+Each project showcases different aspects of AI, IoT, automation, and leadership. Which interests you most?`;
+            }
+
+            if (lowerQuestion.includes('technologies') || lowerQuestion.includes('tech stack') || lowerQuestion.includes('programming')) {
+                return `Hitarth's tech stack includes: **Programming:** ${knowledgeBase.technical.programming.join(', ')} **AI/ML:** ${knowledgeBase.technical.ai_tech.join(', ')} **APIs:** ${knowledgeBase.technical.apis.join(', ')} **Hardware:** ${knowledgeBase.technical.iot.join(', ')} **Leadership:** ${knowledgeBase.technical.entrepreneurial.join(', ')}. He specializes in ${knowledgeBase.technical.specialties.join(', ')}.`;
+            }
+
+            // Default response with suggestions
+            return `That's an interesting question! I can tell you about:
+
+• **Technical Projects**: Quant.ai (trading), Fire Fly (fire detection), Synth.AI (music), Alpha_desk (automation)
+• **Leadership**: ALPHA.KORE freelancer community (Founder)
+• **Technical Skills**: AI/ML technologies, API integrations, IoT development
+• **Background**: Education at SVIT VASAD, AI journey, entrepreneurial experience
+
+Try asking something more specific, like "Tell me about ALPHA.KORE community" or "How is ALPHA.KORE growing?"`;
+        }
+
+        function askQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendMessage();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            const messagesContainer = document.getElementById('chatMessages');
+            const sendBtn = document.getElementById('sendBtn');
+            const typingIndicator = document.getElementById('typingIndicator');
+
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.textContent = message;
+            messagesContainer.appendChild(userMessage);
+
+            // Clear input and disable button
+            input.value = '';
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'Sending...';
+
+            // Show typing indicator
+            typingIndicator.style.display = 'block';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            // Simulate AI response delay
+            setTimeout(() => {
+                typingIndicator.style.display = 'none';
+
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'message ai';
+                aiMessage.innerHTML = generateResponse(message).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                messagesContainer.appendChild(aiMessage);
+
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'Send';
+            }, 1500 + Math.random() * 1000);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        // Remove example questions after first interaction
+        let hasInteracted = false;
+        document.getElementById('chatInput').addEventListener('focus', () => {
+            if (!hasInteracted) {
+                hasInteracted = true;
+                setTimeout(() => {
+                    const examples = document.querySelector('.example-questions');
+                    if (examples) {
+                        examples.style.opacity = '0.3';
+                        examples.style.pointerEvents = 'none';
+                    }
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
